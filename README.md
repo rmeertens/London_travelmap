@@ -68,3 +68,13 @@ python3 car_peak.py
 python3 road_svg.py --compare cycle car     # results/roads_bike_vs_car.svg
 python3 road_svg.py --compare car transit   # results/roads_car_vs_transit.svg
 ```
+
+## Data and finishing the grid
+
+`results/commute.db` in this repo has every travel time collected so far, but not the raw journey JSON. With that
+included, the file grew past GitHub's 100 MB limit. To finish the 250 m grid, run `commute_analysis.py run` with
+`TFL_API_KEY` set: it skips points already in the database. TfL's Cloudflare layer throttles bursts and sustained
+high rates per IP (error 1015, about 2-minute penalties), so the script spaces requests evenly and backs off
+automatically. `TFL_RPM` sets the ceiling (from a home connection ~400 worked; from a cloud IP ~150, then less).
+Then run `visualize.py`, the `road_svg.py` variants and `build_site.py`.
+
