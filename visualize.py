@@ -787,7 +787,7 @@ def create_comparison_map(df: pd.DataFrame, filename: str = "comparison.html"):
 
     merged["diff"] = merged["duration_min_transit"] - merged["duration_min_cycle"]
 
-    m = folium.Map(location=[START_LAT, START_LON], zoom_start=12, tiles=None)
+    m = folium.Map(location=[START_LAT, START_LON], zoom_start=11, tiles=None)
     _light_tiles().add_to(m)
 
     # OSM's tile servers block pages opened from file:// (no Referer) and CARTO
@@ -836,61 +836,6 @@ def create_comparison_map(df: pd.DataFrame, filename: str = "comparison.html"):
         except Exception as e:
             print(f"    Warning: banded smoothing failed ({e}), skipping.")
 
-    # ── Layer 2: Clickable data points (canvas-rendered for performance) ──
-    print("    Building clickable points layer...")
-    points_compact = []
-    for _, row in merged.iterrows():
-        _, band_color, _ = _classify_band(row["diff"])
-        points_compact.append([
-            round(row["lat"], 5), round(row["lon"], 5),
-            band_color,
-            round(row["duration_min_cycle"]),
-            round(row["duration_min_transit"]),
-            round(row["diff"]),
-        ])
-
-    map_var = m.get_name()
-    points_script = f"""
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {{
-        setTimeout(function() {{
-            var map = {map_var};
-            var canvasRenderer = L.canvas({{padding: 0.5}});
-            var pts = {json.dumps(points_compact)};
-            var pointsGroup = L.layerGroup();
-            for (var i = 0; i < pts.length; i++) {{
-                var p = pts[i];
-                var d = p[5];
-                var winner = d > 0 ? '&#x1f6b2; Bike faster by ' + Math.abs(d) + ' min'
-                           : d < 0 ? '&#x1f687; Transit faster by ' + Math.abs(d) + ' min'
-                           : '&#x23f1; Same time';
-                var wc = d > 0 ? '#1a8a1a' : d < 0 ? '#cc2200' : '#888';
-                var popup = '<div style="font-family:system-ui,sans-serif;min-width:180px;line-height:1.6">'
-                    + '<div style="font-weight:bold;font-size:13px;color:' + wc + ';margin-bottom:4px">' + winner + '</div>'
-                    + '<div>&#x1f6b2; Cycle: <b>' + p[3] + ' min</b></div>'
-                    + '<div>&#x1f687; Transit: <b>' + p[4] + ' min</b></div></div>';
-                L.circleMarker([p[0], p[1]], {{
-                    radius: 4, fillColor: p[2], color: p[2],
-                    weight: 0.5, fillOpacity: 0.8, renderer: canvasRenderer
-                }}).bindPopup(popup, {{maxWidth: 300}}).addTo(pointsGroup);
-            }}
-            var layerControl = document.querySelector('.leaflet-control-layers-overlays');
-            if (layerControl) {{
-                var label = document.createElement('label');
-                label.innerHTML = '<span><input type="checkbox" class="leaflet-control-layers-selector">'
-                    + '<span> &#x1f4cd; Clickable data points</span></span>';
-                var checkbox = label.querySelector('input');
-                checkbox.addEventListener('change', function() {{
-                    if (this.checked) {{ map.addLayer(pointsGroup); }}
-                    else {{ map.removeLayer(pointsGroup); }}
-                }});
-                layerControl.appendChild(label);
-            }}
-        }}, 500);
-    }});
-    </script>"""
-    m.get_root().html.add_child(folium.Element(points_script))
-
     # ── Layer 3: Parkrun markers ──
     parkrun_df = load_parkrun_results()
     parkrun_count_str = ""
@@ -930,24 +875,10 @@ def create_comparison_map(df: pd.DataFrame, filename: str = "comparison.html"):
     pct_complete = (total / grid_total * 100) if grid_total else 100
     is_complete = pct_complete >= 99.5
 
-    if is_complete:
-        progress_html = f"""
-        <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px">
-          <div style="color:#1a8a1a;font-weight:bold;font-size:12px">✓ Complete — {total:,} points</div>
-        </div>"""
-    else:
-        progress_html = f"""
-        <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px">
-          <div style="font-size:11px;color:#666;margin-bottom:4px">
-            Data collection: {total:,} / {grid_total:,} ({pct_complete:.1f}%)
-          </div>
-          <div style="background:#eee;border-radius:4px;height:8px;overflow:hidden">
-            <div style="background:linear-gradient(90deg,#00aa00,#66cc44);
-                        width:{min(pct_complete, 100):.1f}%;height:100%;border-radius:4px"></div>
-          </div>
-          <div style="font-size:10px;color:#999;margin-top:3px">
-            Updated every few minutes while collecting
-          </div>
+    progress_html = f"""
+        <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px;font-size:11px;color:#666">
+          {total:,} of {grid_total:,} grid points ({pct_complete:.0f}%){'' if is_complete else
+          ' · whole area covered at ~500 m'}
         </div>"""
 
     legend_html = f"""
@@ -980,21 +911,6 @@ def create_comparison_map(df: pd.DataFrame, filename: str = "comparison.html"):
     </div>
     """
     m.get_root().html.add_child(folium.Element(legend_html))
-
-    # Manual reload button
-    reload_btn_html = """
-    <div style="position:fixed;top:10px;right:10px;z-index:1000">
-      <button onclick="location.reload()"
-              style="background:white;border:1px solid #ccc;border-radius:6px;
-                     padding:8px 14px;font-family:system-ui,sans-serif;font-size:13px;
-                     cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.15);
-                     display:flex;align-items:center;gap:6px"
-              onmouseover="this.style.background='#f0f0f0'"
-              onmouseout="this.style.background='white'">
-        ↻ Reload map
-      </button>
-    </div>"""
-    m.get_root().html.add_child(folium.Element(reload_btn_html))
 
     out_path = OUTPUT_DIR / filename
     m.save(str(out_path))
