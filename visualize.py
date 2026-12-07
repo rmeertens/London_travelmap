@@ -2,7 +2,7 @@
 """
 Visualization module for the commute-to-Work analysis.
 Generates interactive maps of door-to-door times to Work
-(entrance on Tileyard Road, N7) by bike and transit.
+(around the music studios of Tileyard Road, N7) by bike and transit.
 """
 
 import base64
@@ -29,8 +29,8 @@ DB_FILE = Path(os.environ.get("COMMUTE_DB", OUTPUT_DIR / "commute.db"))
 START_LAT = 51.5426   # Work, Tileyard Road entrance
 START_LON = -0.1236
 OFFICE_POPUP = ("<div style='font-family:system-ui;font-size:14px'><b>🏢 Work</b><br>"
-                "Tileyard Road, N7<br><span style='color:#666;font-size:12px'>"
-                "Entrance on Tileyard Road</span></div>")
+                "<span style='color:#666;font-size:12px'>"
+                "Around the music studios of Tileyard Road</span></div>")
 
 
 _ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"
@@ -656,7 +656,7 @@ def _build_banded_overlay(merged: pd.DataFrame) -> tuple[str, list]:
         for c in range(4):
             rgba[..., c] = np.where(mask, band_colors_rgb[i][c], rgba[..., c])
 
-    alpha_base = 0.6
+    alpha_base = 0.42
     rgba[..., 3] = np.where(np.isnan(grid_values), 0.0, alpha_base)
 
     fig, ax = plt.subplots(figsize=(grid_res / 100, grid_res / 100), dpi=100)

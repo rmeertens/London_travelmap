@@ -4,34 +4,34 @@
   "lon": -0.1236
  },
  "grid_total": 20077,
- "points_done": 5356,
- "bike_faster_pct": 73.7,
- "transit_faster_pct": 24.2,
+ "points_done": 7970,
+ "bike_faster_pct": 74.0,
+ "transit_faster_pct": 23.8,
  "reach": {
   "15": {
-   "cycle": 148,
-   "transit": 7,
-   "best": 148
+   "cycle": 216,
+   "transit": 14,
+   "best": 216
   },
   "20": {
-   "cycle": 258,
-   "transit": 21,
-   "best": 258
+   "cycle": 389,
+   "transit": 33,
+   "best": 389
   },
   "30": {
-   "cycle": 599,
-   "transit": 77,
-   "best": 599
+   "cycle": 898,
+   "transit": 115,
+   "best": 898
   },
   "45": {
-   "cycle": 1326,
-   "transit": 395,
-   "best": 1329
+   "cycle": 2005,
+   "transit": 590,
+   "best": 2011
   },
   "60": {
-   "cycle": 2340,
-   "transit": 1399,
-   "best": 2408
+   "cycle": 3511,
+   "transit": 2112,
+   "best": 3608
   }
  },
  "parkruns": [

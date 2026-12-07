@@ -1,7 +1,7 @@
 # Commute to Work: cycling, public transport and car
 
 A redo of `clawbot-musings/fastest_commute`, pointed at Work
-(entrance on Tileyard Road, London N7) instead of from home.
+(around the music studios of Tileyard Road, London N7) instead of from home.
 
 Open `index.html` for the write-up, headline numbers, the main map, and the parkrun and climbing tables.
 
@@ -9,7 +9,7 @@ Open `index.html` for the write-up, headline numbers, the main map, and the park
 
 | | fastest_commute | travelmap |
 |---|---|---|
-| Reference point | Hilldrop Crescent (home) | Work, Tileyard Road entrance (51.5426, -0.1236) |
+| Reference point | Hilldrop Crescent (home) | Work, around the music studios of Tileyard Road |
 | Direction | home → grid point | grid point → office |
 | Time | Monday departing 09:00 | Monday 7 Dec 2026, arriving by 09:00 |
 | Grid | 200 m spacing | 250 m spacing, 20 km radius (~20k points) |

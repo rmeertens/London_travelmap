@@ -24,7 +24,7 @@
 </g>
 <circle cx="1200.0" cy="1350.0" r="11" fill="#ffffff" stroke="#111" stroke-width="4"/><circle cx="1200.0" cy="1350.0" r="4" fill="#111"/><text x="1218.0" y="1336.0" font-size="26" font-weight="700" fill="#111" stroke="#fff" stroke-width="6" paint-order="stroke">Work</text>
 <text x="40" y="62" font-size="44" font-weight="700" fill="#111">Commute to Work: car vs public transport, road by road</text>
-<text x="40" y="104" font-size="24" fill="#555">Monday, arriving at the Tileyard Road entrance by 09:00 · TfL Journey Planner · car: TomTom, typical Monday traffic (1 km grid) · 1,243 grid points · roads © OpenStreetMap contributors</text>
+<text x="40" y="104" font-size="24" fill="#555">Monday, arriving at Work (around the music studios of Tileyard Road) by 09:00 · TfL Journey Planner · car: TomTom, typical Monday traffic (1 km grid) · 1,243 grid points · roads © OpenStreetMap contributors</text>
 <rect x="24" y="2324" width="520" height="220" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#ddd"/>
 <line x1="40" y1="2352" x2="88" y2="2352" stroke="#1f9d3a" stroke-width="8" stroke-linecap="round"/><text x="104" y="2360" font-size="24" fill="#222">Car faster by more than 5 min</text>
 <line x1="40" y1="2390" x2="88" y2="2390" stroke="#2f6fdd" stroke-width="8" stroke-linecap="round"/><text x="104" y="2398" font-size="24" fill="#222">About the same (within 5 min)</text>

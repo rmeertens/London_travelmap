@@ -39,7 +39,7 @@ truststore.inject_into_ssl()
 # (pin placed on Tileyard Road at its York Way end).
 OFFICE_LAT = 51.5426
 OFFICE_LON = -0.1236
-OFFICE_LABEL = "Work (Tileyard Road entrance, N7)"
+OFFICE_LABEL = "Work (around the music studios of Tileyard Road, N7)"
 # Grid is centred on the office (kept as START_* for the shared helpers).
 START_LAT, START_LON, START_LABEL = OFFICE_LAT, OFFICE_LON, OFFICE_LABEL
 
@@ -175,7 +175,7 @@ def get_completed_keys(conn: sqlite3.Connection) -> set[str]:
     return {f"{pid}_{mode}" for pid, mode in conn.execute("""
         SELECT point_id, mode FROM journey_results
         WHERE status = 'ok' OR status = 'no_journeys' OR status = 'disambiguation'
-           OR status IN ('http_400', 'http_404')""").fetchall()}
+           OR status IN ('http_400', 'http_404', 'tfl_error')""").fetchall()}
 
 
 def insert_result_row(conn: sqlite3.Connection, point_id: int, mode: str,
@@ -472,6 +472,10 @@ def query_journey(from_lat, from_lon, to_lat, to_lon, mode, date, time_str,
                 continue
             if resp.status_code == 300:
                 return {"status": "disambiguation", "duration": None}, None
+            if resp.status_code == 500 and "NullReferenceException" in resp.text:
+                # TfL's planner crashes on some points (mostly at the edge of its
+                # coverage); it does so every time, so record it as final.
+                return {"status": "tfl_error", "duration": None}, None
             if resp.status_code != 200:
                 if resp.status_code < 500 and resp.status_code != 429:
                     # 4xx (e.g. 404 "no journey found") won't change on retry

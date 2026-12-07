@@ -88,7 +88,7 @@ if CYCLE_MODE:
         4: ("#d9d9d9", "No data yet"),
     }
     TITLE = "How far can you cycle from Work? Every road, by bike time"
-    SUBTITLE = ("TfL cycle routing, own bike all the way · grid point ↔ Tileyard Road entrance "
+    SUBTITLE = ("TfL cycle routing, own bike all the way · grid point ↔ Work, around the music studios of Tileyard Road "
                 "(Monday, arriving 09:00)")
 
 
@@ -229,7 +229,7 @@ def main():
     # Title + legend
     title = TITLE if CYCLE_MODE else f"Commute to Work: {S_NAME.lower()} vs {O_NAME}, road by road"
     sub = (SUBTITLE if CYCLE_MODE else
-           "Monday, arriving at the Tileyard Road entrance by 09:00 · TfL Journey Planner"
+           "Monday, arriving at Work (around the music studios of Tileyard Road) by 09:00 · TfL Journey Planner"
            + (f" · {CAR_NOTE}" if CAR_NOTE else ""))
     out.append(f'<text x="40" y="62" font-size="44" font-weight="700" fill="#111">{title}</text>')
     out.append(f'<text x="40" y="104" font-size="24" fill="#555">{sub} · {n_points:,} grid points · '

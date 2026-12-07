@@ -72,7 +72,7 @@ page = f"""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commute to Work: bike, public transport and car</title>
-<meta name="description" content="TfL Journey Planner door-to-door times from across London to Work (Tileyard Road, N7), by bike and by public transport.">
+<meta name="description" content="TfL Journey Planner door-to-door times from across London to Work, around the music studios of Tileyard Road, N7, by bike and by public transport.">
 <style>
   :root {{ --ink:#1b1f24; --muted:#5f6b76; --line:#e3e6ea; --accent:#0b6bcb; --bike:#1a8a1a; --bg:#fafbfc; }}
   * {{ box-sizing:border-box; }}
@@ -111,13 +111,13 @@ page = f"""<!DOCTYPE html>
 <h1>Commute to Work: bike, public transport and car</h1>
 <div class="meta">London · TfL Journey Planner · built {date.today():%-d %B %Y}</div>
 
-<p><strong>The question:</strong> if you work on Tileyard Road (N7), where in London can you live and
+<p><strong>The question:</strong> if you work around the music studios of Tileyard Road (N7), where in London can you live and
 still get in quickly, and where is the bike quicker than the tube or bus? I asked the
 <a href="https://api.tfl.gov.uk/" target=_blank rel=noopener>TfL Journey Planner</a> for the door-to-door time from
-every point of a grid around the office to the entrance on Tileyard Road, once by bike and once by public transport.</p>
+every point of a grid around the office to Work, once by bike and once by public transport.</p>
 
 <div class="box">
-<strong>Destination:</strong> Tileyard Road entrance (51.5426, −0.1236) ·
+<strong>Destination:</strong> Work, around the music studios of Tileyard Road ·
 <strong>Grid:</strong> 20 km radius, 250 m spacing, {S['grid_total']:,} points ·
 <strong>When:</strong> Monday 7 December 2026, arriving by 09:00 ·
 <strong>Modes:</strong> cycle, public transport, car
@@ -139,7 +139,7 @@ every point of a grid around the office to the entrance on Tileyard Road, once b
 just in time, with no waiting at home.</li>
 <li><b>From:</b> the exact grid point. TfL snaps it to the nearest street or footpath, so the walk or ride
 starts from there.</li>
-<li><b>To:</b> the Work entrance on Tileyard Road, at its York Way end (51.5426, −0.1236).</li>
+<li><b>To:</b> Work, around the music studios of Tileyard Road.</li>
 <li><b>Which journey counts:</b> TfL suggests up to three journeys per query, and we keep the <b>shortest</b>.
 Times are door to door, in whole minutes.</li>
 <li><b>Timetable:</b> the scheduled timetable for that date, including any engineering works TfL knew about when
@@ -170,7 +170,7 @@ value interpolated between those points. Car maps are therefore smoother than th
 <li>Results: typical rush-hour driving is about 12 min from 2 km out, 26 min from 5 km, 46 min from 10 km and
 72 min from 20 km. That's roughly 1.6× the traffic-free time. With these times, the car is faster than public
 transport from 95% of the points.</li>
-<li><b>Not included:</b> parking and the walk from the car park (around Tileyard Road parking is scarce), the
+<li><b>Not included:</b> parking and the walk from the car park (parking is scarce around the music studios of Tileyard Road), the
 Congestion Charge and ULEZ, and day-to-day variation. Driving is the least predictable of the three.</li>
 <li>Two other estimates are linked below each car map. One divides OSRM road distances (OpenStreetMap routing) by
 the DfT's measured 2025 average speeds on each borough's 'A' roads (<a href="https://www.gov.uk/government/statistical-data-sets/average-speed-delay-and-reliability-of-travel-times-cgn" target=_blank rel=noopener>table CGN0503d</a>,
@@ -228,7 +228,7 @@ Car times are TomTom's typical Monday-9am rush-hour times, with no parking time.
 <span style="color:#1f9d3a;font-weight:700">green</span> 0–10 min,
 <span style="color:#2f6fdd;font-weight:700">blue</span> 10–20 min,
 <b>black</b> 20–30 min, <span style="color:#d7261e;font-weight:700">red</span> more than 30 min.
-This reuses the grid's cycling times (from each point to the Tileyard Road entrance, arriving by 09:00) and assumes the
+This reuses the grid's cycling times (from each point to Work, arriving by 09:00) and assumes the
 ride takes about as long in either direction.
 <a href="results/roads_cycle_time.svg" target=_blank rel=noopener>Open the full-size SVG</a>.</p>
 <a href="results/roads_cycle_time.svg" target=_blank rel=noopener><img class=roads src="results/roads_cycle_time.svg" alt="Roads around Work coloured by cycling time from the office" loading="lazy"></a>
