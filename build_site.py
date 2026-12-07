@@ -48,8 +48,9 @@ km2 = 0.25 * 0.25  # each grid point stands for a 250 m × 250 m square
 
 pct_done = 100 * S["points_done"] / S["grid_total"] if S["grid_total"] else 0
 status = ("" if pct_done > 99 else
-          f"<p class=note>Data collection {pct_done:.0f}% complete ({S['points_done']:,} of "
-          f"{S['grid_total']:,} points); maps show what has been collected so far. This page reloads every 5 minutes.</p>")
+          f"<p class=note>The 250 m grid is {pct_done:.0f}% complete ({S['points_done']:,} of "
+          f"{S['grid_total']:,} points, filled coarse-to-fine, so the whole area is covered at about "
+          f"500 m). Roads and maps are interpolated between the points we have.</p>")
 
 MAPS = [
     ("results/comparison.html", "Bike vs transit (main map)",
@@ -70,7 +71,6 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{'' if pct_done > 99 else '<meta http-equiv="refresh" content="300">'}
 <title>Commute to Work: bike, public transport and car</title>
 <meta name="description" content="TfL Journey Planner door-to-door times from across London to Work (Tileyard Road, N7), by bike and by public transport.">
 <style>
