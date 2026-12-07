@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="300">
+<title>Commute to Work: bike, public transport and car</title>
+<meta name="description" content="TfL Journey Planner door-to-door times from across London to Work (Tileyard Road, N7), by bike and by public transport.">
+<style>
+  :root { --ink:#1b1f24; --muted:#5f6b76; --line:#e3e6ea; --accent:#0b6bcb; --bike:#1a8a1a; --bg:#fafbfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:980px; margin:0 auto; padding:3rem 1.5rem 4rem; }
+  h1 { font-size:2.4rem; line-height:1.15; margin:0 0 .5rem; letter-spacing:-.02em; }
+  h2 { font-size:1.45rem; margin:3rem 0 .8rem; }
+  .meta { color:var(--muted); margin-bottom:2rem; }
+  a { color:var(--accent); }
+  .box { background:#eef5fd; border-left:4px solid var(--accent); padding:1rem 1.25rem; border-radius:4px; margin:1.5rem 0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; }
+  .big { font-size:2rem; font-weight:700; letter-spacing:-.02em; }
+  .lbl { color:var(--ink); } .sub { color:var(--muted); font-size:.9rem; }
+  .frame { width:100%; height:72vh; min-height:480px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  ul.maps { list-style:none; padding:0; }
+  ul.maps li { margin:.6rem 0; } ul.maps a { font-weight:600; text-decoration:none; }
+  ul.maps span { display:block; color:var(--muted); font-size:.93rem; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.95rem; }
+  th, td { text-align:left; padding:.55rem .8rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f3f5f7; font-weight:600; }
+  td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  td.win { color:var(--bike); font-weight:700; }
+  .legs { color:var(--muted); font-size:.8rem; font-weight:400; white-space:normal; }
+  .note { color:#8a5a00; background:#fff7e6; padding:.6rem .9rem; border-radius:6px; }
+  .scroll { max-height:520px; overflow:auto; border-radius:10px; }
+  code { background:#eef0f2; padding:.1rem .35rem; border-radius:3px; font-size:.9em; }
+  .assume h3 { font-size:1.05rem; margin:1.4rem 0 .3rem; }
+  .assume ul { margin:.2rem 0 0; padding-left:1.2rem; } .assume li { margin:.3rem 0; }
+  img.roads { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  footer { margin-top:3rem; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Commute to Work: bike, public transport and car</h1>
+<div class="meta">London · TfL Journey Planner · built 5 December 2026</div>
+
+<p><strong>The question:</strong> if you work on Tileyard Road (N7), where in London can you live and
+still get in quickly, and where is the bike quicker than the tube or bus? I asked the
+<a href="https://api.tfl.gov.uk/" target=_blank rel=noopener>TfL Journey Planner</a> for the door-to-door time from
+every point of a grid around the office to the entrance on Tileyard Road, once by bike and once by public transport.</p>
+
+<div class="box">
+<strong>Destination:</strong> Tileyard Road entrance (51.5426, −0.1236) ·
+<strong>Grid:</strong> 20 km radius, 250 m spacing, 20,077 points ·
+<strong>When:</strong> Monday 7 December 2026, arriving by 09:00 ·
+<strong>Modes:</strong> cycle, public transport, car
+</div>
+<p class=note>Data collection 27% complete (5,356 of 20,077 points); maps show what has been collected so far. This page reloads every 5 minutes.</p>
+
+<div class="cards"><div class=card><div class=big>258</div><div class=lbl>grid squares within <b>20 min</b></div><div class=sub>🚲 258 · 🚇 21</div></div><div class=card><div class=big>599</div><div class=lbl>grid squares within <b>30 min</b></div><div class=sub>🚲 599 · 🚇 77</div></div><div class=card><div class=big>1,329</div><div class=lbl>grid squares within <b>45 min</b></div><div class=sub>🚲 1,326 · 🚇 395</div></div>
+<div class=card><div class=big>74%</div><div class=lbl>of the grid: <b>bike is faster</b></div>
+<div class=sub>transit faster at 24%</div></div>
+</div>
+<p class=sub style="color:var(--muted);font-size:.9rem">Each grid square is 250 m × 250 m (0.0625 km²), so 1,000 squares ≈ 62.5 km².</p>
+
+<h2>When, and what we assume</h2>
+<div class=assume>
+<h3>The commute</h3>
+<ul>
+<li><b>Day and time:</b> Monday 7 December 2026, an ordinary weekday, <b>arriving by 09:00</b>
+(<code>timeIs=arriving</code>). TfL plans backwards from 09:00, so each time is what you would spend if you left home
+just in time, with no waiting at home.</li>
+<li><b>From:</b> the exact grid point. TfL snaps it to the nearest street or footpath, so the walk or ride
+starts from there.</li>
+<li><b>To:</b> the Work entrance on Tileyard Road, at its York Way end (51.5426, −0.1236).</li>
+<li><b>Which journey counts:</b> TfL suggests up to three journeys per query, and we keep the <b>shortest</b>.
+Times are door to door, in whole minutes.</li>
+<li><b>Timetable:</b> the scheduled timetable for that date, including any engineering works TfL knew about when
+we asked. It does not include delays, strikes or crowding on the day.</li>
+</ul>
+<h3>By bike</h3>
+<ul>
+<li><code>mode=cycle</code> with <code>cyclePreference=AllTheWay</code>: your own bike, ridden the whole way.
+No hire bikes, and no taking the bike on a train.</li>
+<li>Uses TfL's default cycling speed (we don't set a speed or routing style) and TfL's preferred cycle routes.</li>
+<li>Doesn't include locking up, getting changed or showering at the office.</li>
+</ul>
+<h3>By public transport</h3>
+<ul>
+<li>Tube, bus, Overground, DLR, Elizabeth line, tram and National Rail can all be combined. TfL's default walking
+speed and walking limits apply, and there are no accessibility settings (stairs are allowed).</li>
+<li>Includes the walk to the first stop, any changes, waiting between legs, and the walk at the end. Ticket prices are
+not considered.</li>
+</ul>
+<h3>By car</h3>
+<ul>
+<li>TfL's Journey Planner has no car mode, so car times come from TomTom's
+<a href="https://docs.tomtom.com/routing-api/" target=_blank rel=noopener>Routing API</a>: fastest car route,
+<b>arriving by 09:00 on Monday 7 December 2026</b>. For a future date TomTom predicts the trip from its historic
+traffic patterns, so this is a typical Monday-morning rush hour, not today's traffic.</li>
+<li>To stay within the free daily quota, TomTom is asked for the 1 km grid (1,253 points), and each road takes the
+value interpolated between those points. Car maps are therefore smoother than the bike and transit ones.</li>
+<li>Results: typical rush-hour driving is about 12 min from 2 km out, 26 min from 5 km, 46 min from 10 km and
+72 min from 20 km. That's roughly 1.6× the traffic-free time. With these times, the car is faster than public
+transport from 95% of the points.</li>
+<li><b>Not included:</b> parking and the walk from the car park (around Tileyard Road parking is scarce), the
+Congestion Charge and ULEZ, and day-to-day variation. Driving is the least predictable of the three.</li>
+<li>Two other estimates are linked below each car map. One divides OSRM road distances (OpenStreetMap routing) by
+the DfT's measured 2025 average speeds on each borough's 'A' roads (<a href="https://www.gov.uk/government/statistical-data-sets/average-speed-delay-and-reliability-of-travel-times-cgn" target=_blank rel=noopener>table CGN0503d</a>,
+e.g. Camden 7.7 mph, Islington 8.7, Barnet 17.4), scaled to the 7–10am weekday peak. It comes out 5–10% slower than
+TomTom. The other is OSRM with no traffic at all.</li>
+</ul>
+<h3>Climbing and parkrun</h3>
+<ul>
+<li><b>Climbing:</b> from the office to the gym, <b>leaving at 18:00</b> on the same Monday.</li>
+<li><b>Parkrun:</b> from the office to the parkrun, <b>arriving by 09:00</b> on Saturday 12 December 2026.
+Parkruns start at 9:00, so allow a few minutes extra. This shows how far each parkrun is from the office area,
+not from your home.</li>
+</ul>
+<h3>Colours</h3>
+<ul>
+<li>"Bike faster" means transit takes longer than the bike. The bands are based on transit time minus bike
+time: more than 5 min, within 5 min, 5–10 min the other way, and more than 10 min the other way.</li>
+<li>Grid points are 250 m apart. The road map gives each road the value of where it is, interpolated between
+grid points.</li>
+</ul>
+</div>
+
+<h2>Every road, coloured</h2>
+<p>Every road in London (OpenStreetMap), coloured by how the bike compares with public transport for a commute
+from there to Work: <span style="color:#1f9d3a;font-weight:700">green</span> bike faster by more than 5 min,
+<span style="color:#2f6fdd;font-weight:700">blue</span> within 5 min,
+<b>black</b> bike 5–10 min slower, <span style="color:#d7261e;font-weight:700">red</span> bike more than 10 min slower.
+<a href="results/roads_bike_vs_transit.svg" target=_blank rel=noopener>Open the full-size SVG</a>.</p>
+<a href="results/roads_bike_vs_transit.svg" target=_blank rel=noopener><img class=roads src="results/roads_bike_vs_transit.svg" alt="London roads coloured by bike vs public transport commute time to Work" loading="lazy"></a>
+
+<h2>Bike vs car</h2>
+<p>Every road, coloured from the bike's point of view against driving:
+<span style="color:#1f9d3a;font-weight:700">green</span> bike faster by more than 5 min,
+<span style="color:#2f6fdd;font-weight:700">blue</span> within 5 min,
+<b>black</b> bike 5–10 min slower, <span style="color:#d7261e;font-weight:700">red</span> bike more than 10 min slower.
+Car times are TomTom's typical Monday-9am rush-hour times, with no parking time.
+<a href="results/roads_bike_vs_car.svg" target=_blank rel=noopener>Open the full-size SVG</a> ·
+<a href="results/roads_bike_vs_car_dft.svg" target=_blank rel=noopener>DfT borough-speed estimate</a> ·
+<a href="results/roads_bike_vs_car_freeflow.svg" target=_blank rel=noopener>no-traffic version</a>.</p>
+<a href="results/roads_bike_vs_car.svg" target=_blank rel=noopener><img class=roads src="results/roads_bike_vs_car.svg" alt="London roads coloured by bike vs car commute time to Work" loading="lazy"></a>
+
+<h2>Car vs public transport</h2>
+<p>The same, from the car's point of view against public transport:
+<span style="color:#1f9d3a;font-weight:700">green</span> car faster by more than 5 min,
+<span style="color:#2f6fdd;font-weight:700">blue</span> within 5 min,
+<b>black</b> car 5–10 min slower, <span style="color:#d7261e;font-weight:700">red</span> car more than 10 min slower.
+Car times are TomTom's typical Monday-9am rush-hour times, with no parking time.
+<a href="results/roads_car_vs_transit.svg" target=_blank rel=noopener>Open the full-size SVG</a> ·
+<a href="results/roads_car_dft_vs_transit.svg" target=_blank rel=noopener>DfT borough-speed estimate</a> ·
+<a href="results/roads_car_freeflow_vs_transit.svg" target=_blank rel=noopener>no-traffic version</a>.</p>
+<a href="results/roads_car_vs_transit.svg" target=_blank rel=noopener><img class=roads src="results/roads_car_vs_transit.svg" alt="London roads coloured by car vs public transport commute time to Work" loading="lazy"></a>
+
+<h2>How far can you cycle from the office?</h2>
+<p>The same roads, now coloured by bike time from Work:
+<span style="color:#1f9d3a;font-weight:700">green</span> 0–10 min,
+<span style="color:#2f6fdd;font-weight:700">blue</span> 10–20 min,
+<b>black</b> 20–30 min, <span style="color:#d7261e;font-weight:700">red</span> more than 30 min.
+This reuses the grid's cycling times (from each point to the Tileyard Road entrance, arriving by 09:00) and assumes the
+ride takes about as long in either direction.
+<a href="results/roads_cycle_time.svg" target=_blank rel=noopener>Open the full-size SVG</a>.</p>
+<a href="results/roads_cycle_time.svg" target=_blank rel=noopener><img class=roads src="results/roads_cycle_time.svg" alt="Roads around Work coloured by cycling time from the office" loading="lazy"></a>
+
+<h2>Main map</h2>
+<iframe class="frame" src="results/comparison.html" title="Bike vs transit commute map" loading="lazy"></iframe>
+
+<h2>All maps</h2>
+<ul class="maps">
+<li><a href='results/comparison.html' target=_blank rel=noopener>Bike vs transit (main map)</a><span>Where cycling beats public transport on the way in, in 5/10-minute bands, with parkruns, climbing gyms, tube lines and cycleways as layers.</span></li>
+<li><a href='results/heatmap_best.html' target=_blank rel=noopener>Fastest commute, either mode</a><span>Door-to-door minutes to the office using whichever of bike or transit is quicker.</span></li>
+<li><a href='results/isochrone_best.html' target=_blank rel=noopener>Isochrones, fastest mode</a><span>10–90 minute bands.</span></li>
+<li><a href='results/heatmap_cycle.html' target=_blank rel=noopener>Cycling times</a><span>Every grid point, by bike.</span></li>
+<li><a href='results/heatmap_transit.html' target=_blank rel=noopener>Public transport times</a><span>Tube, bus, Overground, DLR, Elizabeth line, tram and National Rail.</span></li>
+<li><a href='results/isochrone_cycle.html' target=_blank rel=noopener>Cycling isochrones</a><span>10–90 minute bands.</span></li>
+<li><a href='results/isochrone_transit.html' target=_blank rel=noopener>Transit isochrones</a><span>10–90 minute bands.</span></li>
+</ul>
+
+<h2>Climbing after work</h2>
+<p>From the office to each climbing gym, leaving at 18:00 on a Monday. Faster mode in green.</p>
+<div class=scroll><table>
+<tr><th>Gym</th><th>Distance</th><th>🚲 Bike</th><th>🚇 Transit</th></tr>
+<tr><td>🧗 EustonWall</td><td class=num>1.9 km</td><td class='num win'>10 min</td><td class='num '>21 min<div class=legs>bus</div></td></tr>
+<tr><td>🧗 Castle Climbing Centre</td><td class=num>3.5 km</td><td class='num win'>19 min</td><td class='num '>43 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🧗 London Fields Climbing District</td><td class=num>4.6 km</td><td class='num win'>21 min</td><td class='num '>44 min<div class=legs>overground → bus</div></td></tr>
+<tr><td>🧗 BethWall</td><td class=num>4.7 km</td><td class='num win'>23 min</td><td class='num '>45 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🧗 City Bouldering Aldgate</td><td class=num>4.7 km</td><td class='num win'>26 min</td><td class='num '>35 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🧗 VauxWall East</td><td class=num>5.6 km</td><td class='num win'>27 min</td><td class='num '>51 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🧗 Stronghold Climbing</td><td class=num>6.7 km</td><td class='num win'>30 min</td><td class='num '>35 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🧗 VauxWall West</td><td class=num>6.3 km</td><td class='num win'>30 min</td><td class='num '>40 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🧗 The Arch Bermondsey</td><td class=num>6.7 km</td><td class='num win'>32 min</td><td class='num '>52 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🧗 Hackney Wick Boulder Project</td><td class=num>6.9 km</td><td class='num win'>34 min</td><td class='num '>51 min<div class=legs>overground</div></td></tr>
+<tr><td>🧗 Westway Climbing</td><td class=num>6.8 km</td><td class='num win'>38 min</td><td class='num '>42 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🧗 Mile End Climbing Wall</td><td class=num>6.6 km</td><td class='num win'>39 min</td><td class='num '>45 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🧗 CanaryWall</td><td class=num>9.1 km</td><td class='num win'>42 min</td><td class='num '>56 min<div class=legs>bus → tube → dlr</div></td></tr>
+<tr><td>🧗 RavensWall</td><td class=num>9.1 km</td><td class='num win'>45 min</td><td class='num '>51 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🧗 The Climbing Hangar</td><td class=num>9.3 km</td><td class='num win'>47 min</td><td class='num '>62 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🧗 HarroWall</td><td class=num>15.0 km</td><td class='num '>82 min</td><td class='num win'>58 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🧗 The Arch Acton</td><td class=num>10.8 km</td><td class='num win'>58 min</td><td class='num '>65 min<div class=legs>overground</div></td></tr>
+<tr><td>🧗 Boardroom Climbing</td><td class=num>14.4 km</td><td class='num '>70 min</td><td class='num win'>67 min<div class=legs>bus → tube → national-rail</div></td></tr>
+</table></div>
+
+<h2>Parkruns</h2>
+<p>From the office to every parkrun within 20 km, arriving by 09:00 on Saturday 12 December 2026. Sorted by the quicker of the two.</p>
+<div class=scroll><table>
+<tr><th>Parkrun</th><th>Distance</th><th>🚲 Bike</th><th>🚇 Transit</th></tr>
+<tr><td>🏃 Highbury Fields</td><td class=num>1.5 km</td><td class='num win'>7 min</td><td class='num '>26 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🏃 Finsbury Park</td><td class=num>3.3 km</td><td class='num win'>14 min</td><td class='num '>34 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🏃 Hampstead Heath</td><td class=num>3.6 km</td><td class='num win'>17 min</td><td class='num '>38 min<div class=legs>bus → overground</div></td></tr>
+<tr><td>🏃 Ally Pally</td><td class=num>5.9 km</td><td class='num win'>25 min</td><td class='num '>41 min<div class=legs>bus → national-rail</div></td></tr>
+<tr><td>🏃 Lordship Recreation Ground</td><td class=num>6.3 km</td><td class='num win'>26 min</td><td class='num '>48 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Gladstone</td><td class=num>7.4 km</td><td class='num win'>30 min</td><td class='num '>57 min<div class=legs>bus → bus → national-rail → bus</div></td></tr>
+<tr><td>🏃 Burgess</td><td class=num>7.1 km</td><td class='num win'>34 min</td><td class='num '>50 min<div class=legs>bus → bus → bus</div></td></tr>
+<tr><td>🏃 Hackney Marshes</td><td class=num>6.9 km</td><td class='num win'>36 min</td><td class='num '>48 min<div class=legs>overground → bus</div></td></tr>
+<tr><td>🏃 Mile End</td><td class=num>6.8 km</td><td class='num win'>36 min</td><td class='num '>45 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Southwark</td><td class=num>7.3 km</td><td class='num win'>36 min</td><td class='num '>53 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🏃 Sunny Hill</td><td class=num>9.6 km</td><td class='num win'>37 min</td><td class='num '>60 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🏃 Battersea</td><td class=num>7.5 km</td><td class='num win'>41 min</td><td class='num '>54 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Grovelands</td><td class=num>10.1 km</td><td class='num win'>43 min</td><td class='num '>55 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Pymmes</td><td class=num>9.3 km</td><td class='num win'>43 min</td><td class='num '>56 min<div class=legs>bus → tube → overground</div></td></tr>
+<tr><td>🏃 Oak Hill</td><td class=num>10.8 km</td><td class='num win'>44 min</td><td class='num '>56 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Wormwood Scrubs</td><td class=num>8.3 km</td><td class='num win'>45 min</td><td class='num '>57 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🏃 Brockwell</td><td class=num>10.1 km</td><td class='num win'>46 min</td><td class='num '>47 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🏃 Peckham Rye</td><td class=num>10.6 km</td><td class='num win'>47 min</td><td class='num '>64 min<div class=legs>bus → bus</div></td></tr>
+<tr><td>🏃 Clapham Common</td><td class=num>9.8 km</td><td class='num win'>49 min</td><td class='num '>50 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🏃 Fulham Palace</td><td class=num>10.2 km</td><td class='num win'>49 min</td><td class='num '>63 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🏃 Wanstead Flats</td><td class=num>9.8 km</td><td class='num win'>49 min</td><td class='num '>58 min<div class=legs>bus → tube → overground</div></td></tr>
+<tr><td>🏃 Dulwich</td><td class=num>11.4 km</td><td class='num win'>50 min</td><td class='num '>58 min<div class=legs>bus → tube → national-rail → bus</div></td></tr>
+<tr><td>🏃 Harrow</td><td class=num>15.8 km</td><td class='num '>87 min</td><td class='num win'>54 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🏃 Victoria Dock</td><td class=num>10.7 km</td><td class='num win'>54 min</td><td class='num '>60 min<div class=legs>bus → tube → dlr</div></td></tr>
+<tr><td>🏃 Canons Park</td><td class=num>14.2 km</td><td class='num win'>55 min</td><td class='num '>57 min<div class=legs>bus → tube → tube</div></td></tr>
+<tr><td>🏃 Tooting Common</td><td class=num>12.2 km</td><td class='num '>57 min</td><td class='num win'>55 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Walthamstow</td><td class=num>10.4 km</td><td class='num win'>55 min</td><td class='num '>58 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🏃 Hilly Fields</td><td class=num>11.4 km</td><td class='num win'>56 min</td><td class='num '>65 min<div class=legs>bus → tube → overground → bus</div></td></tr>
+<tr><td>🏃 Beckton</td><td class=num>12.3 km</td><td class='num win'>59 min</td><td class='num '>65 min<div class=legs>bus → tube → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Crystal Palace</td><td class=num>14.2 km</td><td class='num win'>60 min</td><td class='num '>73 min<div class=legs>bus → tube → overground</div></td></tr>
+<tr><td>🏃 Catford</td><td class=num>13.2 km</td><td class='num win'>61 min</td><td class='num '>75 min<div class=legs>bus → national-rail → national-rail</div></td></tr>
+<tr><td>🏃 Gunnersbury</td><td class=num>12.6 km</td><td class='num '>65 min</td><td class='num win'>61 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🏃 Wimbledon Common</td><td class=num>13.5 km</td><td class='num win'>61 min</td><td class='num '>71 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Barking</td><td class=num>14.6 km</td><td class='num '>82 min</td><td class='num win'>63 min<div class=legs>bus → tube → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Charlton</td><td class=num>13.3 km</td><td class='num '>65 min</td><td class='num win'>63 min<div class=legs>bus → tube → elizabeth-line → bus</div></td></tr>
+<tr><td>🏃 Morden</td><td class=num>17.7 km</td><td class='num '>85 min</td><td class='num win'>65 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 South Norwood</td><td class=num>16.9 km</td><td class='num '>87 min</td><td class='num win'>65 min<div class=legs>bus → national-rail → bus</div></td></tr>
+<tr><td>🏃 Sutcliffe</td><td class=num>14.3 km</td><td class='num win'>66 min</td><td class='num '>76 min<div class=legs>bus → tube → overground → bus</div></td></tr>
+<tr><td>🏃 Southall</td><td class=num>17.4 km</td><td class='num '>85 min</td><td class='num win'>67 min<div class=legs>bus → elizabeth-line</div></td></tr>
+<tr><td>🏃 Thames Path, Woolwich</td><td class=num>14.8 km</td><td class='num '>73 min</td><td class='num win'>67 min<div class=legs>bus → tube → elizabeth-line</div></td></tr>
+<tr><td>🏃 Valentines</td><td class=num>13.8 km</td><td class='num '>73 min</td><td class='num win'>67 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Lloyd</td><td class=num>20.0 km</td><td class='num '>86 min</td><td class='num win'>68 min<div class=legs>bus → national-rail → bus</div></td></tr>
+<tr><td>🏃 Old Deer Park</td><td class=num>15.4 km</td><td class='num '>73 min</td><td class='num win'>68 min<div class=legs>bus → bus → national-rail → bus</div></td></tr>
+<tr><td>🏃 Roding Valley</td><td class=num>16.9 km</td><td class='num '>73 min</td><td class='num win'>70 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Richmond Park</td><td class=num>15.5 km</td><td class='num win'>71 min</td><td class='num '>74 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Aldenham</td><td class=num>17.7 km</td><td class='num win'>74 min</td><td class='num '>75 min<div class=legs>bus → bus → national-rail → bus</div></td></tr>
+<tr><td>🏃 Gunpowder</td><td class=num>17.1 km</td><td class='num '>79 min</td><td class='num win'>74 min<div class=legs>bus → tube → national-rail → bus</div></td></tr>
+<tr><td>🏃 Northala Fields</td><td class=num>17.5 km</td><td class='num '>88 min</td><td class='num win'>76 min<div class=legs>bus → tube → bus</div></td></tr>
+<tr><td>🏃 Beckenham Place</td><td class=num>15.6 km</td><td class='num '>—</td><td class='num '>78 min<div class=legs>bus → national-rail → national-rail</div></td></tr>
+<tr><td>🏃 Avery Hill</td><td class=num>17.2 km</td><td class='num '>80 min</td><td class='num win'>79 min<div class=legs>bus → tube → tube → bus</div></td></tr>
+<tr><td>🏃 Osterley</td><td class=num>16.7 km</td><td class='num '>—</td><td class='num '>79 min<div class=legs>bus → tube</div></td></tr>
+<tr><td>🏃 Bethlem Royal Hospital</td><td class=num>18.6 km</td><td class='num '>94 min</td><td class='num win'>81 min<div class=legs>bus → tube → national-rail → bus</div></td></tr>
+<tr><td>🏃 Kingston</td><td class=num>18.2 km</td><td class='num win'>82 min</td><td class='num '>88 min<div class=legs>bus → bus → national-rail → bus</div></td></tr>
+<tr><td>🏃 Bexley</td><td class=num>19.1 km</td><td class='num win'>84 min</td><td class='num '>87 min<div class=legs>bus → tube → elizabeth-line → bus</div></td></tr>
+</table></div>
+
+<h2>Method</h2>
+<p><code>commute_analysis.py</code> builds the grid, then queries TfL from each point to the office with
+<code>timeIs=arriving</code>, so the times are what you would actually spend on a 9 o'clock commute. Cycling uses TfL's
+"all the way" cycle routing; public transport may combine tube, bus, Overground, DLR, Elizabeth line, tram and
+National Rail, including the walks at either end. For each query the quickest suggested journey is kept.</p>
+<p><code>tomtom_times.py</code> gets the rush-hour car times from TomTom; <code>car_times.py</code> and <code>car_peak.py</code> make the OSRM and DfT alternatives. Every result goes into SQLite (<code>results/commute.db</code>), with the chosen journey's JSON stored compressed,
+so the maps can be rebuilt without asking TfL again. The run can be stopped and resumed. <code>visualize.py</code>
+draws the maps and <code>build_site.py</code> writes this page.</p>
+<p><code>road_svg.py</code> draws the road map from <code>results/london_roads.npz</code>, which
+<code>extract_roads.py</code> builds from the Geofabrik Greater London OpenStreetMap extract (motorway down to
+residential streets). TfL's planner is a model, not a stopwatch, and a few points in parks or on water have no route.</p>
+
+<footer>Data: <a href="https://api.tfl.gov.uk/" target=_blank rel=noopener>Transport for London Journey Planner API</a> ·
+Parkrun locations from parkrun.org.uk · Car traffic: TomTom Routing API · Borough speeds: DfT CGN0503 (Open Government Licence) · Map tiles © Esri · Roads © OpenStreetMap contributors (ODbL).</footer>
+</main>
+</body>
+</html>

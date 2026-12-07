@@ -1,0 +1,761 @@
+{
+ "office": {
+  "lat": 51.5426,
+  "lon": -0.1236
+ },
+ "grid_total": 20077,
+ "points_done": 5356,
+ "bike_faster_pct": 73.7,
+ "transit_faster_pct": 24.2,
+ "reach": {
+  "15": {
+   "cycle": 148,
+   "transit": 7,
+   "best": 148
+  },
+  "20": {
+   "cycle": 258,
+   "transit": 21,
+   "best": 258
+  },
+  "30": {
+   "cycle": 599,
+   "transit": 77,
+   "best": 599
+  },
+  "45": {
+   "cycle": 1326,
+   "transit": 395,
+   "best": 1329
+  },
+  "60": {
+   "cycle": 2340,
+   "transit": 1399,
+   "best": 2408
+  }
+ },
+ "parkruns": [
+  {
+   "name": "Highbury Fields",
+   "lat": 51.546959,
+   "lon": -0.102884,
+   "km": 1.51,
+   "cycle": 7,
+   "cycle_legs": "cycle",
+   "transit": 26,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "Finsbury Park",
+   "lat": 51.569595,
+   "lon": -0.104145,
+   "km": 3.29,
+   "cycle": 14,
+   "cycle_legs": "cycle",
+   "transit": 34,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "Hampstead Heath",
+   "lat": 51.558598,
+   "lon": -0.168185,
+   "km": 3.56,
+   "cycle": 17,
+   "cycle_legs": "cycle",
+   "transit": 38,
+   "transit_legs": "walking -> bus -> overground -> walking"
+  },
+  {
+   "name": "Ally Pally",
+   "lat": 51.595936,
+   "lon": -0.12233,
+   "km": 5.93,
+   "cycle": 25,
+   "cycle_legs": "cycle",
+   "transit": 41,
+   "transit_legs": "walking -> bus -> walking -> national-rail -> walking"
+  },
+  {
+   "name": "Lordship Recreation Ground",
+   "lat": 51.594341,
+   "lon": -0.086951,
+   "km": 6.29,
+   "cycle": 26,
+   "cycle_legs": "cycle",
+   "transit": 48,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "Gladstone",
+   "lat": 51.556982,
+   "lon": -0.228223,
+   "km": 7.41,
+   "cycle": 30,
+   "cycle_legs": "cycle",
+   "transit": 57,
+   "transit_legs": "walking -> bus -> bus -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Burgess",
+   "lat": 51.484536,
+   "lon": -0.081024,
+   "km": 7.1,
+   "cycle": 34,
+   "cycle_legs": "cycle",
+   "transit": 50,
+   "transit_legs": "walking -> bus -> bus -> walking -> bus -> walking"
+  },
+  {
+   "name": "Hackney Marshes",
+   "lat": 51.553686,
+   "lon": -0.025368,
+   "km": 6.9,
+   "cycle": 36,
+   "cycle_legs": "cycle",
+   "transit": 48,
+   "transit_legs": "walking -> overground -> walking -> bus -> walking"
+  },
+  {
+   "name": "Mile End",
+   "lat": 51.518169,
+   "lon": -0.033946,
+   "km": 6.77,
+   "cycle": 36,
+   "cycle_legs": "cycle",
+   "transit": 45,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Southwark",
+   "lat": 51.494242,
+   "lon": -0.053151,
+   "km": 7.26,
+   "cycle": 36,
+   "cycle_legs": "cycle",
+   "transit": 53,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "Sunny Hill",
+   "lat": 51.598193,
+   "lon": -0.229717,
+   "km": 9.59,
+   "cycle": 37,
+   "cycle_legs": "cycle",
+   "transit": 60,
+   "transit_legs": "walking -> bus -> tube -> bus -> walking"
+  },
+  {
+   "name": "Battersea",
+   "lat": 51.478869,
+   "lon": -0.160095,
+   "km": 7.52,
+   "cycle": 41,
+   "cycle_legs": "cycle",
+   "transit": 54,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Grovelands",
+   "lat": 51.633076,
+   "lon": -0.113769,
+   "km": 10.08,
+   "cycle": 43,
+   "cycle_legs": "cycle",
+   "transit": 55,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Pymmes",
+   "lat": 51.61887,
+   "lon": -0.066953,
+   "km": 9.34,
+   "cycle": 43,
+   "cycle_legs": "cycle",
+   "transit": 56,
+   "transit_legs": "walking -> bus -> tube -> overground -> walking"
+  },
+  {
+   "name": "Oak Hill",
+   "lat": 51.637718,
+   "lon": -0.153744,
+   "km": 10.78,
+   "cycle": 44,
+   "cycle_legs": "cycle",
+   "transit": 56,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Wormwood Scrubs",
+   "lat": 51.520412,
+   "lon": -0.238523,
+   "km": 8.32,
+   "cycle": 45,
+   "cycle_legs": "cycle",
+   "transit": 57,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "Brockwell",
+   "lat": 51.452538,
+   "lon": -0.105464,
+   "km": 10.09,
+   "cycle": 46,
+   "cycle_legs": "cycle",
+   "transit": 47,
+   "transit_legs": "walking -> bus -> tube -> bus -> walking"
+  },
+  {
+   "name": "Peckham Rye",
+   "lat": 51.455486,
+   "lon": -0.060688,
+   "km": 10.62,
+   "cycle": 47,
+   "cycle_legs": "cycle",
+   "transit": 64,
+   "transit_legs": "walking -> bus -> bus -> walking"
+  },
+  {
+   "name": "Clapham Common",
+   "lat": 51.455873,
+   "lon": -0.151331,
+   "km": 9.83,
+   "cycle": 49,
+   "cycle_legs": "cycle",
+   "transit": 50,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "Fulham Palace",
+   "lat": 51.472465,
+   "lon": -0.218493,
+   "km": 10.2,
+   "cycle": 49,
+   "cycle_legs": "cycle",
+   "transit": 63,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "Wanstead Flats",
+   "lat": 51.56078,
+   "lon": 0.014977,
+   "km": 9.79,
+   "cycle": 49,
+   "cycle_legs": "cycle",
+   "transit": 58,
+   "transit_legs": "walking -> bus -> tube -> overground -> walking"
+  },
+  {
+   "name": "Dulwich",
+   "lat": 51.443869,
+   "lon": -0.079206,
+   "km": 11.4,
+   "cycle": 50,
+   "cycle_legs": "cycle",
+   "transit": 58,
+   "transit_legs": "walking -> bus -> tube -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Harrow",
+   "lat": 51.581781,
+   "lon": -0.342734,
+   "km": 15.76,
+   "cycle": 87,
+   "cycle_legs": "cycle",
+   "transit": 54,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "Victoria Dock",
+   "lat": 51.505363,
+   "lon": 0.018775,
+   "km": 10.68,
+   "cycle": 54,
+   "cycle_legs": "cycle",
+   "transit": 60,
+   "transit_legs": "walking -> bus -> tube -> dlr -> walking"
+  },
+  {
+   "name": "Canons Park",
+   "lat": 51.612291,
+   "lon": -0.296184,
+   "km": 14.22,
+   "cycle": 55,
+   "cycle_legs": "cycle",
+   "transit": 57,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "Tooting Common",
+   "lat": 51.433342,
+   "lon": -0.14677,
+   "km": 12.25,
+   "cycle": 57,
+   "cycle_legs": "cycle",
+   "transit": 55,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Walthamstow",
+   "lat": 51.602666,
+   "lon": -0.007854,
+   "km": 10.42,
+   "cycle": 55,
+   "cycle_legs": "cycle",
+   "transit": 58,
+   "transit_legs": "walking -> bus -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "Hilly Fields",
+   "lat": 51.460143,
+   "lon": -0.025019,
+   "km": 11.43,
+   "cycle": 56,
+   "cycle_legs": "cycle",
+   "transit": 65,
+   "transit_legs": "walking -> bus -> tube -> overground -> bus -> walking"
+  },
+  {
+   "name": "Beckton",
+   "lat": 51.51176,
+   "lon": 0.046542,
+   "km": 12.26,
+   "cycle": 59,
+   "cycle_legs": "cycle",
+   "transit": 65,
+   "transit_legs": "walking -> bus -> tube -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Crystal Palace",
+   "lat": 51.419846,
+   "lon": -0.065703,
+   "km": 14.23,
+   "cycle": 60,
+   "cycle_legs": "cycle",
+   "transit": 73,
+   "transit_legs": "walking -> bus -> tube -> overground -> walking"
+  },
+  {
+   "name": "Catford",
+   "lat": 51.44824,
+   "lon": -0.00863,
+   "km": 13.17,
+   "cycle": 61,
+   "cycle_legs": "cycle",
+   "transit": 75,
+   "transit_legs": "walking -> bus -> walking -> national-rail -> national-rail -> walking"
+  },
+  {
+   "name": "Gunnersbury",
+   "lat": 51.499405,
+   "lon": -0.292253,
+   "km": 12.62,
+   "cycle": 65,
+   "cycle_legs": "cycle",
+   "transit": 61,
+   "transit_legs": "walking -> bus -> tube -> bus -> walking"
+  },
+  {
+   "name": "Wimbledon Common",
+   "lat": 51.442078,
+   "lon": -0.232215,
+   "km": 13.47,
+   "cycle": 61,
+   "cycle_legs": "cycle",
+   "transit": 71,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Barking",
+   "lat": 51.545894,
+   "lon": 0.087312,
+   "km": 14.59,
+   "cycle": 82,
+   "cycle_legs": "cycle",
+   "transit": 63,
+   "transit_legs": "walking -> bus -> tube -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Charlton",
+   "lat": 51.480751,
+   "lon": 0.041628,
+   "km": 13.34,
+   "cycle": 65,
+   "cycle_legs": "cycle",
+   "transit": 63,
+   "transit_legs": "walking -> bus -> tube -> walking -> elizabeth-line -> bus -> walking"
+  },
+  {
+   "name": "Morden",
+   "lat": 51.392759,
+   "lon": -0.208072,
+   "km": 17.66,
+   "cycle": 85,
+   "cycle_legs": "cycle",
+   "transit": 65,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "South Norwood",
+   "lat": 51.396111,
+   "lon": -0.059908,
+   "km": 16.88,
+   "cycle": 87,
+   "cycle_legs": "cycle",
+   "transit": 65,
+   "transit_legs": "walking -> bus -> walking -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Sutcliffe",
+   "lat": 51.454343,
+   "lon": 0.026739,
+   "km": 14.3,
+   "cycle": 66,
+   "cycle_legs": "cycle",
+   "transit": 76,
+   "transit_legs": "walking -> bus -> tube -> overground -> bus -> walking"
+  },
+  {
+   "name": "Southall",
+   "lat": 51.509737,
+   "lon": -0.36957,
+   "km": 17.4,
+   "cycle": 85,
+   "cycle_legs": "cycle",
+   "transit": 67,
+   "transit_legs": "walking -> bus -> elizabeth-line -> walking"
+  },
+  {
+   "name": "Thames Path, Woolwich",
+   "lat": 51.49615,
+   "lon": 0.076671,
+   "km": 14.79,
+   "cycle": 73,
+   "cycle_legs": "cycle",
+   "transit": 67,
+   "transit_legs": "walking -> bus -> tube -> walking -> elizabeth-line -> walking"
+  },
+  {
+   "name": "Valentines",
+   "lat": 51.56749,
+   "lon": 0.07198,
+   "km": 13.8,
+   "cycle": 73,
+   "cycle_legs": "cycle",
+   "transit": 67,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "Lloyd",
+   "lat": 51.364807,
+   "lon": -0.079973,
+   "km": 20.0,
+   "cycle": 86,
+   "cycle_legs": "cycle",
+   "transit": 68,
+   "transit_legs": "walking -> bus -> walking -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Old Deer Park",
+   "lat": 51.464417,
+   "lon": -0.306973,
+   "km": 15.38,
+   "cycle": 73,
+   "cycle_legs": "cycle",
+   "transit": 68,
+   "transit_legs": "walking -> bus -> bus -> walking -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Roding Valley",
+   "lat": 51.638607,
+   "lon": 0.066415,
+   "km": 16.92,
+   "cycle": 73,
+   "cycle_legs": "cycle",
+   "transit": 70,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "Richmond Park",
+   "lat": 51.451962,
+   "lon": -0.292886,
+   "km": 15.46,
+   "cycle": 71,
+   "cycle_legs": "cycle",
+   "transit": 74,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Aldenham",
+   "lat": 51.647953,
+   "lon": -0.316507,
+   "km": 17.74,
+   "cycle": 74,
+   "cycle_legs": "cycle",
+   "transit": 75,
+   "transit_legs": "walking -> bus -> bus -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Gunpowder",
+   "lat": 51.676037,
+   "lon": -0.000831,
+   "km": 17.09,
+   "cycle": 79,
+   "cycle_legs": "cycle",
+   "transit": 74,
+   "transit_legs": "walking -> bus -> tube -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Northala Fields",
+   "lat": 51.541272,
+   "lon": -0.376711,
+   "km": 17.5,
+   "cycle": 88,
+   "cycle_legs": "cycle",
+   "transit": 76,
+   "transit_legs": "walking -> bus -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "Beckenham Place",
+   "lat": 51.41853,
+   "lon": -0.01959,
+   "km": 15.56,
+   "cycle": null,
+   "cycle_legs": "",
+   "transit": 78,
+   "transit_legs": "walking -> bus -> walking -> national-rail -> national-rail -> walking"
+  },
+  {
+   "name": "Avery Hill",
+   "lat": 51.449459,
+   "lon": 0.075155,
+   "km": 17.22,
+   "cycle": 80,
+   "cycle_legs": "cycle",
+   "transit": 79,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "Osterley",
+   "lat": 51.489403,
+   "lon": -0.349889,
+   "km": 16.74,
+   "cycle": null,
+   "cycle_legs": "",
+   "transit": 79,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "Bethlem Royal Hospital",
+   "lat": 51.385332,
+   "lon": -0.029969,
+   "km": 18.65,
+   "cycle": 94,
+   "cycle_legs": "cycle",
+   "transit": 81,
+   "transit_legs": "walking -> bus -> tube -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Kingston",
+   "lat": 51.426567,
+   "lon": -0.309516,
+   "km": 18.23,
+   "cycle": 82,
+   "cycle_legs": "cycle",
+   "transit": 88,
+   "transit_legs": "walking -> bus -> bus -> walking -> national-rail -> bus -> walking"
+  },
+  {
+   "name": "Bexley",
+   "lat": 51.455132,
+   "lon": 0.113254,
+   "km": 19.06,
+   "cycle": 84,
+   "cycle_legs": "cycle",
+   "transit": 87,
+   "transit_legs": "walking -> bus -> tube -> walking -> elizabeth-line -> walking -> bus -> walking"
+  }
+ ],
+ "climbing": [
+  {
+   "name": "EustonWall",
+   "lat": 51.527,
+   "lon": -0.134,
+   "km": 1.88,
+   "cycle": 10,
+   "cycle_legs": "cycle",
+   "transit": 21,
+   "transit_legs": "walking -> bus -> walking"
+  },
+  {
+   "name": "Castle Climbing Centre",
+   "lat": 51.564,
+   "lon": -0.087,
+   "km": 3.47,
+   "cycle": 19,
+   "cycle_legs": "cycle",
+   "transit": 43,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "London Fields Climbing District",
+   "lat": 51.54,
+   "lon": -0.057,
+   "km": 4.61,
+   "cycle": 21,
+   "cycle_legs": "cycle",
+   "transit": 44,
+   "transit_legs": "walking -> overground -> bus -> walking"
+  },
+  {
+   "name": "BethWall",
+   "lat": 51.529,
+   "lon": -0.059,
+   "km": 4.72,
+   "cycle": 23,
+   "cycle_legs": "cycle",
+   "transit": 45,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "City Bouldering Aldgate",
+   "lat": 51.514,
+   "lon": -0.073,
+   "km": 4.73,
+   "cycle": 26,
+   "cycle_legs": "cycle",
+   "transit": 35,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "VauxWall East",
+   "lat": 51.493,
+   "lon": -0.113,
+   "km": 5.56,
+   "cycle": 27,
+   "cycle_legs": "cycle",
+   "transit": 51,
+   "transit_legs": "walking -> bus -> tube -> tube -> bus -> walking"
+  },
+  {
+   "name": "Stronghold Climbing",
+   "lat": 51.589,
+   "lon": -0.061,
+   "km": 6.73,
+   "cycle": 30,
+   "cycle_legs": "cycle",
+   "transit": 35,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "VauxWall West",
+   "lat": 51.486,
+   "lon": -0.12,
+   "km": 6.3,
+   "cycle": 30,
+   "cycle_legs": "cycle",
+   "transit": 40,
+   "transit_legs": "walking -> bus -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "The Arch Bermondsey",
+   "lat": 51.4952,
+   "lon": -0.0629,
+   "km": 6.74,
+   "cycle": 32,
+   "cycle_legs": "cycle",
+   "transit": 52,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "Hackney Wick Boulder Project",
+   "lat": 51.546,
+   "lon": -0.024,
+   "km": 6.9,
+   "cycle": 34,
+   "cycle_legs": "cycle",
+   "transit": 51,
+   "transit_legs": "walking -> overground -> walking"
+  },
+  {
+   "name": "Westway Climbing",
+   "lat": 51.517,
+   "lon": -0.212,
+   "km": 6.75,
+   "cycle": 38,
+   "cycle_legs": "cycle",
+   "transit": 42,
+   "transit_legs": "walking -> bus -> tube -> walking"
+  },
+  {
+   "name": "Mile End Climbing Wall",
+   "lat": 51.527,
+   "lon": -0.032,
+   "km": 6.57,
+   "cycle": 39,
+   "cycle_legs": "cycle",
+   "transit": 45,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "CanaryWall",
+   "lat": 51.5,
+   "lon": -0.012,
+   "km": 9.06,
+   "cycle": 42,
+   "cycle_legs": "cycle",
+   "transit": 56,
+   "transit_legs": "walking -> bus -> tube -> dlr -> walking"
+  },
+  {
+   "name": "RavensWall",
+   "lat": 51.492,
+   "lon": -0.226,
+   "km": 9.05,
+   "cycle": 45,
+   "cycle_legs": "cycle",
+   "transit": 51,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "The Climbing Hangar",
+   "lat": 51.473,
+   "lon": -0.197,
+   "km": 9.26,
+   "cycle": 47,
+   "cycle_legs": "cycle",
+   "transit": 62,
+   "transit_legs": "walking -> bus -> tube -> tube -> walking"
+  },
+  {
+   "name": "HarroWall",
+   "lat": 51.574,
+   "lon": -0.334,
+   "km": 14.96,
+   "cycle": 82,
+   "cycle_legs": "cycle",
+   "transit": 58,
+   "transit_legs": "walking -> bus -> tube -> walking -> bus -> walking"
+  },
+  {
+   "name": "The Arch Acton",
+   "lat": 51.509,
+   "lon": -0.27,
+   "km": 10.8,
+   "cycle": 58,
+   "cycle_legs": "cycle",
+   "transit": 65,
+   "transit_legs": "walking -> overground -> walking"
+  },
+  {
+   "name": "Boardroom Climbing",
+   "lat": 51.422,
+   "lon": -0.2,
+   "km": 14.42,
+   "cycle": 70,
+   "cycle_legs": "cycle",
+   "transit": 67,
+   "transit_legs": "walking -> bus -> tube -> walking -> national-rail -> walking"
+  }
+ ]
+}
