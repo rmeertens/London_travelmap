@@ -47,7 +47,7 @@ COLOURS = {  # band -> (colour, label)
     1: ("#2f6fdd", "About the same (within 5 min)"),
     2: ("#111111", "Bike 5–10 min slower"),
     3: ("#d7261e", "Bike more than 10 min slower"),
-    4: ("#cfcfcf", "No data yet"),
+    4: ("#cfcfcf", "No route / outside the grid"),
 }
 # OSM road class -> stroke width (0 motorway/trunk, 1 primary/secondary, 2 tertiary, 3 minor)
 WIDTHS = {0: 2.6, 1: 1.9, 2: 1.3, 3: 0.7}
@@ -73,7 +73,7 @@ COLOURS = {
     1: ("#2f6fdd", "About the same (within 5 min)"),
     2: ("#111111", f"{S_NAME} 5–10 min slower"),
     3: ("#d7261e", f"{S_NAME} more than 10 min slower"),
-    4: ("#cfcfcf", "No data yet"),
+    4: ("#cfcfcf", "No route / outside the grid"),
 }
 CAR_NOTE = {"car": "car: TomTom, typical Monday traffic (1 km grid)",
             "car-dft": "car: OSRM road distance ÷ DfT 2025 morning-peak borough speeds",
@@ -85,7 +85,7 @@ if CYCLE_MODE:
         1: ("#2f6fdd", "10–20 min by bike"),
         2: ("#111111", "20–30 min by bike"),
         3: ("#d7261e", "More than 30 min by bike"),
-        4: ("#d9d9d9", "No data yet"),
+        4: ("#d9d9d9", "No route / outside the grid"),
     }
     TITLE = "How far can you cycle from Work? Every road, by bike time"
     SUBTITLE = ("TfL cycle routing, own bike all the way · grid point ↔ Work, around the music studios of Tileyard Road "

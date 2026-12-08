@@ -30,5 +30,5 @@
 <line x1="40" y1="2390" x2="88" y2="2390" stroke="#2f6fdd" stroke-width="8" stroke-linecap="round"/><text x="104" y="2398" font-size="24" fill="#222">About the same (within 5 min)</text>
 <line x1="40" y1="2428" x2="88" y2="2428" stroke="#111111" stroke-width="8" stroke-linecap="round"/><text x="104" y="2436" font-size="24" fill="#222">Bike 5–10 min slower</text>
 <line x1="40" y1="2466" x2="88" y2="2466" stroke="#d7261e" stroke-width="8" stroke-linecap="round"/><text x="104" y="2474" font-size="24" fill="#222">Bike more than 10 min slower</text>
-<line x1="40" y1="2504" x2="88" y2="2504" stroke="#cfcfcf" stroke-width="8" stroke-linecap="round"/><text x="104" y="2512" font-size="24" fill="#222">No data yet</text>
+<line x1="40" y1="2504" x2="88" y2="2504" stroke="#cfcfcf" stroke-width="8" stroke-linecap="round"/><text x="104" y="2512" font-size="24" fill="#222">No route / outside the grid</text>
 </svg>
