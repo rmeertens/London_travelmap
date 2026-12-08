@@ -47,10 +47,13 @@ cards = "".join(
 km2 = 0.25 * 0.25  # each grid point stands for a 250 m × 250 m square
 
 pct_done = 100 * S["points_done"] / S["grid_total"] if S["grid_total"] else 0
-status = ("" if pct_done > 99 else
+complete = S.get("points_queried", 0) >= S["grid_total"]
+status = (f"<p class=note style='color:#2b5a2b;background:#eef7ee'>Complete: all {S['grid_total']:,} grid points "
+          f"queried. {S['points_done']:,} have both a bike and a public transport time; the other "
+          f"{S['grid_total'] - S['points_done']:,} had no route (parks, reservoirs, the Thames, or points where TfL's "
+          f"planner failed).</p>" if complete else
           f"<p class=note>The 250 m grid is {pct_done:.0f}% complete ({S['points_done']:,} of "
-          f"{S['grid_total']:,} points, filled coarse-to-fine, so the whole area is covered at about "
-          f"500 m). Roads and maps are interpolated between the points we have.</p>")
+          f"{S['grid_total']:,} points). Maps are interpolated between the points we have.</p>")
 
 MAPS = [
     ("results/comparison.html", "Bike vs transit (main map)",

@@ -757,6 +757,16 @@ def _add_cycleways(m: folium.Map):
     fg.add_to(m)
 
 
+def _get_queried_points() -> int:
+    """Grid points with a final answer (a time or 'no route') for both modes."""
+    conn = sqlite3.connect(str(DB_FILE))
+    n = conn.execute("""SELECT COUNT(*) FROM (SELECT point_id FROM journey_results
+        WHERE status IN ('ok','no_journeys','http_400','http_404','tfl_error')
+        GROUP BY point_id HAVING COUNT(*) = 2)""").fetchone()[0]
+    conn.close()
+    return n
+
+
 def _get_grid_total() -> int:
     """Get total number of grid points from the database."""
     conn = sqlite3.connect(str(DB_FILE))
@@ -873,12 +883,12 @@ def create_comparison_map(df: pd.DataFrame, filename: str = "comparison.html"):
 
     grid_total = _get_grid_total()
     pct_complete = (total / grid_total * 100) if grid_total else 100
-    is_complete = pct_complete >= 99.5
+    is_complete = _get_queried_points() >= grid_total
 
     progress_html = f"""
         <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px;font-size:11px;color:#666">
-          {total:,} of {grid_total:,} grid points ({pct_complete:.0f}%){'' if is_complete else
-          ' · whole area covered at ~500 m'}
+          {(f"All {grid_total:,} grid points queried · {total:,} with both a bike and a transit time" if is_complete
+            else f"{total:,} of {grid_total:,} grid points ({pct_complete:.0f}%) · whole area covered at ~500 m")}
         </div>"""
 
     legend_html = f"""
@@ -1043,6 +1053,7 @@ def export_summary(df: pd.DataFrame, best: pd.DataFrame):
     piv = df.pivot_table(index="point_id", columns="mode", values="duration_min")
     piv = piv.dropna()
     out["points_done"] = int(len(piv))
+    out["points_queried"] = _get_queried_points()
     if len(piv):
         d = piv["transit"] - piv["cycle"]
         out["bike_faster_pct"] = round(100 * float((d > 0).mean()), 1)
