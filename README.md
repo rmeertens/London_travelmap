@@ -69,12 +69,16 @@ python3 road_svg.py --compare cycle car     # results/roads_bike_vs_car.svg
 python3 road_svg.py --compare car transit   # results/roads_car_vs_transit.svg
 ```
 
-## Data and finishing the grid
+## Data
 
-`results/commute.db` in this repo has every travel time collected so far, but not the raw journey JSON. With that
-included, the file grew past GitHub's 100 MB limit. To finish the 250 m grid, run `commute_analysis.py run` with
-`TFL_API_KEY` set: it skips points already in the database. TfL's Cloudflare layer throttles bursts and sustained
-high rates per IP (error 1015, about 2-minute penalties), so the script spaces requests evenly and backs off
-automatically. `TFL_RPM` sets the ceiling (from a home connection ~400 worked; from a cloud IP ~150, then less).
-Then run `visualize.py`, the `road_svg.py` variants and `build_site.py`.
+- `results/commute.db`: every travel time and route summary (TfL grid, parkruns, climbing gyms, OSRM, DfT and TomTom
+  car times), without the raw journey JSON. With the JSON included the database is ~210 MB, over GitHub's 100 MB
+  file limit.
+- `data/raw_journeys_partNN.jsonl.gz`: the raw TfL journey for every grid query (40,154 lines), split into parts of
+  at most 45 MB. `data/raw_places.jsonl.gz` has the parkrun and climbing-gym queries. See `data/README.md`.
+- `python3 export_raw.py` writes the parts from a full database; `python3 export_raw.py --restore` puts the raw JSON
+  back into `results/commute.db`.
 
+The 250 m grid is complete: all 20,077 points were queried, and 19,398 have both a bike and a transit time.
+TfL's Cloudflare layer throttles bursts and sustained high rates per IP (error 1015, about 2-minute penalties), so
+`commute_analysis.py` spaces requests evenly and backs off automatically; `TFL_RPM` sets the ceiling.
